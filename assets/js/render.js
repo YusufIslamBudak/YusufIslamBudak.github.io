@@ -187,6 +187,54 @@
 			'</ul>';
 	};
 
+	// Plain, single-column résumé (ozgecmis.html) — semantic, ATS- and print-friendly.
+	R.resume = function (p) {
+		const jobs = (p.careerHistory || []).filter(function (c) { return c.type !== 'education'; });
+		const edu = (p.careerHistory || []).filter(function (c) { return c.type === 'education'; });
+		const sec = function (tr, en, body) {
+			return '<section class="resume-section">' + t('h2', tr, en) + body + '</section>';
+		};
+		const item = function (c) {
+			const points = (c.highlights || []).map(function (b) { return t('li', b.tr, b.en); }).join('');
+			return '<article class="resume-item">' +
+				'<div class="resume-item-head">' +
+				'<h3>' + t('span', c.role, c.roleEn) + ' <span class="resume-org">— ' + t('span', c.company, c.companyEn) + '</span></h3>' +
+				t('span', c.date, c.dateEn, 'class="resume-date"') +
+				'</div>' +
+				t('p', c.description, c.descriptionEn) +
+				(points ? '<ul>' + points + '</ul>' : '') +
+				'</article>';
+		};
+		const contact = '<ul class="resume-contact">' +
+			'<li>' + t('span', 'İstanbul, Türkiye', 'Istanbul, Türkiye') + '</li>' +
+			'<li><a href="mailto:' + h(p.email) + '">' + h(p.email) + '</a></li>' +
+			'<li><a href="' + h(p.linkedinUrl) + '">linkedin.com/in/yusuf-islam-budak</a></li>' +
+			'<li><a href="' + h(p.githubUrl) + '">github.com/YusufIslamBudak</a></li>' +
+			'<li><a href="https://yusufislambudak.github.io/">yusufislambudak.github.io</a></li>' +
+			'</ul>';
+		return '<header class="resume-header">' +
+			'<h1>' + h(p.displayName || p.name) + '</h1>' +
+			t('p', p.headline, p.headlineEn, 'class="resume-headline"') +
+			contact +
+			'</header>' +
+			sec('Profil', 'Profile', t('p', p.bio, p.bioEn)) +
+			sec('Deneyim', 'Experience', jobs.map(item).join('')) +
+			sec('Eğitim', 'Education', edu.map(item).join('')) +
+			sec('Yayınlar ve Araştırma', 'Publications & Research', (p.articles || []).map(function (a) {
+				return '<article class="resume-item"><div class="resume-item-head"><h3>' + t('span', a.title, a.titleEn) +
+					' <span class="resume-org">— ' + t('span', a.publisher, a.publisherEn) + '</span></h3>' +
+					t('span', a.date, a.dateEn, 'class="resume-date"') + '</div>' +
+					t('p', a.description, a.descriptionEn) + '</article>';
+			}).join('')) +
+			sec('Teknik Beceriler', 'Technical Skills', '<ul class="resume-skills">' +
+				(p.currentFocus || []).map(function (f) { return t('li', f.tr, f.en); }).join('') + '</ul>') +
+			sec('Sertifikalar ve Belgeler', 'Certificates', '<ul class="resume-certs">' +
+				(p.certificates || []).map(function (c) {
+					return '<li>' + t('span', c.title, c.titleEn) + ' <span class="resume-org">— ' + t('span', c.issuer, c.issuerEn) + ', ' + h(c.date) + '</span></li>';
+				}).join('') + '</ul>') +
+			sec('Referanslar', 'References', t('p', 'Referans listesi için: yusufislambudak.github.io/referanslar.html', 'For references see: yusufislambudak.github.io/referanslar.html'));
+	};
+
 	R.h = h;
 	R.i18n = i18n;
 	return R;

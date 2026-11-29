@@ -50,16 +50,35 @@
 		});
 	}
 
-	// ── 3. Language-dependent links (certificate PDFs) ────────────────────────
+	// ── 3. Language-dependent links (CV + certificate PDFs) ───────────────────
 	function syncLangLinks() {
 		const en = currentLang() === 'en';
-		document.querySelectorAll('.cert-url').forEach(function (a) {
+		document.querySelectorAll('a[data-url-tr]').forEach(function (a) {
 			const url = en ? a.getAttribute('data-url-en') : a.getAttribute('data-url-tr');
 			if (url) a.href = url;
 		});
 	}
 	syncLangLinks();
 	document.addEventListener('languagechange', syncLangLinks);
+
+	// CV menu (<details>): close on outside click, Escape or after choosing a file.
+	const cvMenus = document.querySelectorAll('details.cv-menu');
+	document.addEventListener('click', function (e) {
+		cvMenus.forEach(function (d) {
+			if (d.open && (!d.contains(e.target) || e.target.closest('.cv-options a'))) d.open = false;
+		});
+	});
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape') return;
+		cvMenus.forEach(function (d) {
+			if (d.open) { d.open = false; d.querySelector('summary').focus(); }
+		});
+	});
+
+	// Print button on the résumé page.
+	document.querySelectorAll('[data-print]').forEach(function (btn) {
+		btn.addEventListener('click', function () { window.print(); });
+	});
 
 	// ── 4. Expandable galleries & project accordions ─────────────────────────
 	function toggleExpand(btn) {
