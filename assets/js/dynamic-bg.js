@@ -1,97 +1,86 @@
-// assets/js/dynamic-bg.js
-(function() {
-    // Create canvas element
-    const canvas = document.createElement('canvas');
-    canvas.id = 'dynamic-bg-canvas';
-    // Style it to be fixed in the background
-    Object.assign(canvas.style, {
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        zIndex: -1,
-        pointerEvents: 'none',
-        opacity: 0.4
-    });
-    
-    document.body.prepend(canvas);
-    
-    const ctx = canvas.getContext('2d');
-    let width, height;
-    let particles = [];
-    
-    function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-    }
-    
-    window.addEventListener('resize', resize);
-    resize();
-    
-    class Particle {
-        constructor() {
-            this.x = Math.random() * width;
-            this.y = Math.random() * height;
-            this.vx = (Math.random() - 0.5) * 0.5;
-            this.vy = (Math.random() - 0.5) * 0.5;
-            this.radius = Math.random() * 2 + 1;
-            // Primary theme color matching
-            this.color = document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(88, 166, 255,' : 'rgba(31, 111, 235,';
-            this.alpha = Math.random() * 0.5 + 0.1;
-        }
-        
-        update() {
-            this.x += this.vx;
-            this.y += this.vy;
-            
-            if (this.x < 0 || this.x > width) this.vx *= -1;
-            if (this.y < 0 || this.y > height) this.vy *= -1;
-            
-            // Check theme change dynamically via body background color check or data property but simple is better here
-            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-            const baseColor = isDark ? 'rgba(88, 166, 255,' : 'rgba(31, 111, 235,';
-            
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = baseColor + this.alpha + ')';
-            ctx.fill();
-        }
-    }
-    
-    // Init particles
-    const numParticles = Math.min(window.innerWidth / 15, 60); // Responsive amount
-    for (let i = 0; i < numParticles; i++) {
-        particles.push(new Particle());
-    }
-    
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-        
-        // Draw connections
-        for(let i=0; i<particles.length; i++) {
-            for(let j=i; j<particles.length; j++) {
-                let dx = particles[i].x - particles[j].x;
-                let dy = particles[i].y - particles[j].y;
-                let distance = Math.sqrt(dx*dx + dy*dy);
-                
-                if (distance < 150) {
-                    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-                    const baseColor = isDark ? 'rgba(88, 166, 255,' : 'rgba(31, 111, 235,';
-                    ctx.beginPath();
-                    ctx.strokeStyle = baseColor + (1 - distance/150) * 0.2 + ')';
-                    ctx.lineWidth = 1;
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.stroke();
-                }
-            }
-        }
-        
-        particles.forEach(p => p.update());
-        
-        requestAnimationFrame(animate);
-    }
-    
-    animate();
+// assets/js/dynamic-bg.js — subtle particle network behind the page.
+(function () {
+	if (document.getElementById('dynamic-bg-canvas')) return; // guard against double inclusion
+	if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+	const canvas = document.createElement('canvas');
+	canvas.id = 'dynamic-bg-canvas';
+	canvas.setAttribute('aria-hidden', 'true');
+	Object.assign(canvas.style, {
+		position: 'fixed', top: 0, left: 0, width: '100%', height: '100%',
+		zIndex: -1, pointerEvents: 'none', opacity: 0.4
+	});
+	document.body.prepend(canvas);
+
+	const ctx = canvas.getContext('2d');
+	const LINK = 150;
+	let width = 0, height = 0, particles = [], rafId = null;
+
+	function resize() {
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		width = window.innerWidth;
+		height = window.innerHeight;
+		canvas.width = width * dpr;
+		canvas.height = height * dpr;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		const target = Math.round(Math.min(width / 15, 60));
+		while (particles.length < target) particles.push(makeParticle());
+		particles.length = target;
+	}
+
+	function makeParticle() {
+		return {
+			x: Math.random() * (width || window.innerWidth),
+			y: Math.random() * (height || window.innerHeight),
+			vx: (Math.random() - 0.5) * 0.5,
+			vy: (Math.random() - 0.5) * 0.5,
+			r: Math.random() * 2 + 1,
+			a: Math.random() * 0.5 + 0.1
+		};
+	}
+
+	function frame() {
+		const base = document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(88, 166, 255,' : 'rgba(31, 111, 235,';
+		ctx.clearRect(0, 0, width, height);
+		ctx.lineWidth = 1;
+		for (let i = 0; i < particles.length; i++) {
+			const p = particles[i];
+			for (let j = i + 1; j < particles.length; j++) {
+				const q = particles[j];
+				const dx = p.x - q.x, dy = p.y - q.y;
+				const d2 = dx * dx + dy * dy;
+				if (d2 < LINK * LINK) {
+					ctx.strokeStyle = base + (1 - Math.sqrt(d2) / LINK) * 0.2 + ')';
+					ctx.beginPath();
+					ctx.moveTo(p.x, p.y);
+					ctx.lineTo(q.x, q.y);
+					ctx.stroke();
+				}
+			}
+		}
+		for (let i = 0; i < particles.length; i++) {
+			const p = particles[i];
+			p.x += p.vx; p.y += p.vy;
+			if (p.x < 0 || p.x > width) p.vx *= -1;
+			if (p.y < 0 || p.y > height) p.vy *= -1;
+			ctx.fillStyle = base + p.a + ')';
+			ctx.beginPath();
+			ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+			ctx.fill();
+		}
+		rafId = requestAnimationFrame(frame);
+	}
+
+	let resizeTimer;
+	window.addEventListener('resize', function () {
+		clearTimeout(resizeTimer);
+		resizeTimer = setTimeout(resize, 150);
+	});
+	document.addEventListener('visibilitychange', function () {
+		if (document.hidden) { cancelAnimationFrame(rafId); rafId = null; }
+		else if (!rafId) rafId = requestAnimationFrame(frame);
+	});
+
+	resize();
+	rafId = requestAnimationFrame(frame);
 })();

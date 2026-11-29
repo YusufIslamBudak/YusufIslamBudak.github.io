@@ -752,3 +752,142 @@ body {
 [data-theme="dark"] .role-badge {
     background: rgba(45, 212, 191, 0.15);
 }
+/* ===================================================================
+   Shared additions (site.js / render.js)
+   =================================================================== */
+
+/* Scroll reveal — the class is only added by JS, so content stays visible without JS */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.5, 0, 0, 1), transform 0.7s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+}
+
+/* Keyboard focus visibility */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0.5rem;
+    z-index: 10002;
+    padding: 0.6rem 1rem;
+    background: var(--accent);
+    color: #fff !important;
+    border-radius: 0.5rem;
+    font-weight: 700;
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* Hero */
+/* Template headings are hard-coded #3d4449, unreadable in dark mode */
+h1, h2, h3, h4, h5, h6 { color: var(--text-strong); }
+#banner .content header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+#banner .content header h1 { margin: 0; }
+.hero-text #hero-bio { margin: 1rem 0 0 0; }
+#banner .content header p.hero-intro {
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--text-strong);
+    margin: 0;
+}
+
+/* Key facts on the home page */
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.1rem !important;
+}
+.stat-card .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+}
+.stat-card .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-soft);
+    line-height: 1.4;
+}
+
+/* Career timeline additions */
+.career-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    display: block;
+}
+.career-logo .career-initial {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+.career-points {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--text-soft);
+    line-height: 1.6;
+}
+.career-points li { margin-bottom: 0.3rem; }
+.career-type {
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+/* Certificates without a public file */
+.cert-note {
+    display: block;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    font-style: italic;
+}
+
+/* Lightbox nav buttons hidden when a gallery has a single image */
+.lightbox-nav[hidden] { display: none !important; }
+
+/* Accordion headers are buttons for assistive tech */
+.featured-header[role="button"] { cursor: pointer; }
+
+/* Deep-linked accordions should not hide under the sticky header */
+.featured-project { scroll-margin-top: 6.5rem; }
+
+section { scroll-margin-top: 5rem; }

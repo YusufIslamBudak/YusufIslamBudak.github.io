@@ -4,24 +4,43 @@
 	html5up.net | @ajlkn
 	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
 -->
-<html>
+<html lang="tr">
 
 <head>
-	<title>Yusuf İslam Budak | Portfolio</title>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<meta name="description"
-		content="Arı Drones'ta gömülü yazılım mühendisliği ve otonom sistemler üzerinde çalışan Yusuf İslam Budak'ın kişisel portfolio sitesi." />
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Yusuf İslam Budak | Gömülü Yazılım Mühendisi</title>
+		<meta name="description" content="Yusuf İslam Budak — Arı Drones'ta gömülü yazılım mühendisi. ArduPilot, LiDAR ile 3D haritalama, Kalman filtresi ve sensör füzyonu; TEKNOFEST 2023 Türkiye 7.'liği ve TÜBİTAK 2209-A." />
+		<meta name="author" content="Yusuf İslam Budak" />
+		<meta name="theme-color" content="#1f6feb" />
+		<link rel="canonical" href="https://yusufislambudak.github.io/" />
+		<meta property="og:type" content="profile" />
+		<meta property="og:site_name" content="Yusuf İslam Budak" />
+		<meta property="og:title" content="Yusuf İslam Budak | Gömülü Yazılım Mühendisi" />
+		<meta property="og:description" content="Yusuf İslam Budak — Arı Drones'ta gömülü yazılım mühendisi. ArduPilot, LiDAR ile 3D haritalama, Kalman filtresi ve sensör füzyonu; TEKNOFEST 2023 Türkiye 7.'liği ve TÜBİTAK 2209-A." />
+		<meta property="og:url" content="https://yusufislambudak.github.io/" />
+		<meta property="og:image" content="https://yusufislambudak.github.io/images/og-image.jpg" />
+		<meta property="og:image:width" content="600" />
+		<meta property="og:image:height" content="600" />
+		<meta property="og:locale" content="tr_TR" />
+		<meta property="og:locale:alternate" content="en_US" />
+		<meta name="twitter:card" content="summary" />
+		<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');if(localStorage.getItem('lang')==='en')document.documentElement.lang='en';}catch(e){}})();</script>
+		<link rel="icon" href="images/favicon-64.png" type="image/png" sizes="64x64" />
+		<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 	<meta name="google-site-verification" content="hk-xHrmTF3tv7pB692vNehPnTRxSRbm-8BensLJZxlA" />
 	<script type="application/ld+json">
 	{
 	  "@context": "https://schema.org",
 	  "@type": "Person",
 	  "name": "Yusuf İslam Budak",
-	  "url": "https://yusufislambudak.github.io",
+	  "url": "https://yusufislambudak.github.io/",
+	  "image": "https://yusufislambudak.github.io/images/og-image.jpg",
 	  "jobTitle": "Gömülü Yazılım Mühendisi",
-	  "image": "https://avatars.githubusercontent.com/u/149049403?v=4",
-	  "description": "Arı Drones'ta gömülü yazılım mühendisliği ve otonom sistemler üzerinde çalışıyorum.",
+	  "worksFor": { "@type": "Organization", "name": "Arı Drones" },
+	  "alumniOf": { "@type": "CollegeOrUniversity", "name": "İstanbul Gedik Üniversitesi" },
+	  "address": { "@type": "PostalAddress", "addressLocality": "İstanbul", "addressCountry": "TR" },
+	  "knowsAbout": ["Embedded Software", "ArduPilot", "LiDAR", "Sensor Fusion", "Kalman Filter", "IoT", "C++", "Python"],
 	  "sameAs": [
 		"https://www.linkedin.com/in/yusuf-islam-budak/",
 		"https://github.com/YusufIslamBudak"
@@ -33,8 +52,6 @@
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="assets/css/premium.css" />
-	<link rel="icon" href="images/yib_logo.png" type="image/png" />
-	<link rel="shortcut icon" href="images/yib_logo.png" type="image/png" />
 	<style>
 		#header .logo strong { color: var(--accent); }
 
@@ -220,14 +237,13 @@
 			#banner .content { gap: 1rem; }
 		}
 
-		.reveal.active {
-			opacity: 1;
-			transform: translateY(0);
-		}
+		.stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		@media (max-width: 1280px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	</style>
 </head>
 
 <body class="is-preload">
+	<a class="skip-link" href="#main" data-tr="İçeriğe geç" data-en="Skip to content">İçeriğe geç</a>
 
 	<!-- Wrapper -->
 	<div id="wrapper">
@@ -240,7 +256,7 @@
 				<header id="header">
 					<a href="index.html" class="logo"><strong data-tr="Yusuf İslam Budak" data-en="Yusuf Islam Budak">Yusuf İslam Budak</strong> <span data-tr="Portfolio" data-en="Portfolio">Portfolio</span></a>
 					<ul class="icons">
-						<li><a href="Yusuf_İslam_Budak_CV.pdf" class="cv-button" target="_blank"><i class="fas fa-file-pdf"></i> <span data-tr="CV İndir" data-en="Download CV">CV İndir</span></a></li>
+						<li><a href="Yusuf_İslam_Budak_CV.pdf" class="cv-button" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> <span data-tr="CV İndir" data-en="Download CV">CV İndir</span></a></li>
 						<li><button id="lang-toggle" aria-label="Toggle language">TR</button></li>
 						<li><button id="theme-toggle" class="icon solid fa-moon" aria-label="Toggle dark mode"></button></li>
 						<li><a href="https://github.com/YusufIslamBudak" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
@@ -251,53 +267,52 @@
 				<!-- Banner -->
 				<section id="banner">
 					<div class="content">
-						<header>
-							<span class="hero-pill" data-tr="Gömülü Yazılım Mühendisi" data-en="Embedded Software Engineer">Gömülü Yazılım Mühendisi</span>
-							<h1 id="hero-name">Yusuf İslam Budak<br />
-								<span id="hero-headline">Yazılım Geliştirme ve Gömülü Sistemler</span>
-							</h1>
-							<p id="hero-intro">Arı Drones'ta gömülü yazılım mühendisliği ve otonom sistemler üzerinde çalışıyorum.</p>
-						</header>
-						<p id="hero-bio">Arı Drones'ta gömülü yazılım mühendisliği ve otonom sistemler üzerinde çalışıyorum.</p>
-						<h4 style="margin: 1.5rem 0 0.5rem 0; color: var(--text-strong);" data-tr="Yazılım Dilleri ve Teknolojiler" data-en="Programming Languages & Technologies">Yazılım Dilleri ve Teknolojiler</h4>
-						<ul class="banner-meta" id="hero-tags"></ul>
+						<div class="hero-text" data-render="heroText"><!-- render:heroText --><header><span class="hero-pill" data-tr="Gömülü Yazılım Mühendisi" data-en="Embedded Software Engineer">Gömülü Yazılım Mühendisi</span><h1 id="hero-name">Yusuf İslam Budak</h1><p id="hero-intro" class="hero-intro" data-tr="İHA&amp;#39;lar ve otonom sistemler için gömülü yazılım, sensör füzyonu ve gerçek zamanlı veri işleme üzerine çalışıyorum." data-en="I build embedded software, sensor fusion and real-time data processing for UAVs and autonomous systems.">İHA&#39;lar ve otonom sistemler için gömülü yazılım, sensör füzyonu ve gerçek zamanlı veri işleme üzerine çalışıyorum.</p></header><p id="hero-bio" data-tr="İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği mezunuyum. Mayıs 2026&amp;#39;dan beri Arı Drones&amp;#39;ta Gömülü Yazılım Mühendisi olarak ArduPilot tabanlı veri analiz modülleri ve LiDAR destekli renkli 3D haritalama sistemleri geliştiriyorum. TEKNOFEST 2023 Model Uydu Yarışması&amp;#39;nda 600&amp;#39;den fazla takım arasında Türkiye 7.&amp;#39;si olan ekipte uçuş yazılımına liderlik ettim, TÜBİTAK 2209-A destekli bir projenin yürütücülüğünü yaptım ve Kalman filtresi / sensör füzyonu üzerine iki uluslararası konferansta bildiri sundum." data-en="I am a Computer Engineering graduate of Istanbul Gedik University. Since May 2026 I have been working at Arı Drones as an Embedded Software Engineer, building ArduPilot-based data analysis modules and LiDAR-assisted colour 3D mapping systems. I led flight software in the team that ranked 7th in Turkey among 600+ teams at the TEKNOFEST 2023 Model Satellite Competition, led a TÜBİTAK 2209-A funded research project, and presented papers on Kalman filtering / sensor fusion at two international conferences.">İstanbul Gedik Üniversitesi Bilgisayar Mühendisliği mezunuyum. Mayıs 2026&#39;dan beri Arı Drones&#39;ta Gömülü Yazılım Mühendisi olarak ArduPilot tabanlı veri analiz modülleri ve LiDAR destekli renkli 3D haritalama sistemleri geliştiriyorum. TEKNOFEST 2023 Model Uydu Yarışması&#39;nda 600&#39;den fazla takım arasında Türkiye 7.&#39;si olan ekipte uçuş yazılımına liderlik ettim, TÜBİTAK 2209-A destekli bir projenin yürütücülüğünü yaptım ve Kalman filtresi / sensör füzyonu üzerine iki uluslararası konferansta bildiri sundum.</p><!-- /render:heroText --></div>
+						<h4 style="margin: 1rem 0 0.5rem 0; color: var(--text-strong);" data-tr="Yazılım Dilleri ve Teknolojiler" data-en="Programming Languages &amp; Technologies">Yazılım Dilleri ve Teknolojiler</h4>
+						<ul class="banner-meta" id="hero-tags" data-render="skills"><!-- render:skills --><li><span class="skill-tag">C++</span></li><li><span class="skill-tag">C</span></li><li><span class="skill-tag">Python</span></li><li><span class="skill-tag">C#</span></li><li><span class="skill-tag">ArduPilot</span></li><li><span class="skill-tag">MAVLink</span></li><li><span class="skill-tag">LiDAR</span></li><li><span class="skill-tag">SLAM</span></li><li><span class="skill-tag">Kalman Filter</span></li><li><span class="skill-tag">STM32</span></li><li><span class="skill-tag">ESP32</span></li><li><span class="skill-tag">Arduino</span></li><li><span class="skill-tag">Raspberry Pi</span></li><li><span class="skill-tag">Jetson Nano / Orin Nano</span></li><li><span class="skill-tag">LoRa</span></li><li><span class="skill-tag">Linux / Ubuntu Server</span></li><li><span class="skill-tag">Docker</span></li><li><span class="skill-tag">Git / GitLab</span></li><li><span class="skill-tag">SQL</span></li><li><span class="skill-tag">Flutter</span></li><li><span class="skill-tag">ASP.NET Core</span></li><li><span class="skill-tag">JavaScript</span></li><!-- /render:skills --></ul>
 						<div class="hero-divider"></div>
 						<ul class="actions">
-							<li><a href="projeler.html" class="button big" data-tr="Projelerimi İncele" data-en="View My Projects">Projelerimi İncele</a></li>
-							<li><a href="#about" class="button" data-tr="Hakkımda" data-en="About Me">Hakkımda</a></li>
+							<li><a href="projeler.html" class="button big primary" data-tr="Projelerimi İncele" data-en="View My Projects">Projelerimi İncele</a></li>
+							<li><a href="kariyer.html" class="button big" data-tr="Kariyer Geçmişi" data-en="Career History">Kariyer Geçmişi</a></li>
 						</ul>
 					</div>
 					<span class="image object">
 						<div class="profile-frame">
-							<img id="profile-avatar" src="images/PP.jpg"
-								alt="Yusuf İslam Budak profil fotoğrafı" loading="lazy" />
+							<img id="profile-avatar" src="images/PP.jpg" width="800" height="800"
+								alt="Yusuf İslam Budak profil fotoğrafı" fetchpriority="high" decoding="async" />
 						</div>
 					</span>
 				</section>
 
-				<!-- Section -->
+				<!-- Key facts -->
+				<section id="highlights">
+					<header class="major">
+						<h2 data-tr="Öne Çıkanlar" data-en="Highlights">Öne Çıkanlar</h2>
+					</header>
+					<div class="focus-grid stats-grid" data-render="highlights"><!-- render:highlights --><article class="focus-card stat-card"><strong class="stat-value">7.</strong><span class="stat-label" data-tr="TEKNOFEST 2023 Model Uydu — 600+ takım arasında Türkiye derecesi" data-en="TEKNOFEST 2023 Model Satellite — national rank among 600+ teams">TEKNOFEST 2023 Model Uydu — 600+ takım arasında Türkiye derecesi</span></article><article class="focus-card stat-card"><strong class="stat-value">%80</strong><span class="stat-label" data-tr="Kalman filtresiyle GPS sensör gürültüsünde azalma" data-en="Reduction in GPS sensor noise with a Kalman filter">Kalman filtresiyle GPS sensör gürültüsünde azalma</span></article><article class="focus-card stat-card"><strong class="stat-value">2</strong><span class="stat-label" data-tr="Uluslararası konferans bildirisi (ETSC&amp;#39;26, IFS)" data-en="International conference papers (ETSC&amp;#39;26, IFS)">Uluslararası konferans bildirisi (ETSC&#39;26, IFS)</span></article><article class="focus-card stat-card"><strong class="stat-value">2209-A</strong><span class="stat-label" data-tr="TÜBİTAK destekli araştırma projesi yürütücülüğü" data-en="Principal investigator of a TÜBİTAK-funded project">TÜBİTAK destekli araştırma projesi yürütücülüğü</span></article><!-- /render:highlights --></div>
+				</section>
+
+				<!-- About -->
 				<section id="about">
 					<header class="major">
-						<h2 data-tr="Teknik Yetkinlikler ve Öne Çıkan Çalışmalar" data-en="Technical Competencies & Featured Studies">Teknik Yetkinlikler ve Öne Çıkan Çalışmalar</h2>
+						<h2 data-tr="Hakkımda" data-en="About Me">Hakkımda</h2>
 					</header>
-					<div class="mission-statement reveal">
-						<h3 data-tr="Teknolojiyi Çözüme, Merakı Geleceğe Dönüştürmek" data-en="Transforming Technology into Solutions, Curiosity into the Future">Teknolojiyi Çözüme, Merakı Geleceğe Dönüştürmek</h3>
-						<p data-tr="Dijital dünyanın sonsuz olasılıkları arasında yolculuğum, bir problemin en verimli şekilde nasıl çözülebileceğine duyduğum merakla başladı. Benim için yazılım, sadece satırlardan oluşan bir kod bütünü değil; karmaşık yapıları basitleştirme, soyut fikirleri somut değerlere dönüştürme ve her gün daha iyisini inşa etme sanatıdır." data-en="My journey through the infinite possibilities of the digital world began with curiosity about how a problem can be solved most efficiently. For me, software is not just a body of code consisting of lines; it is the art of simplifying complex structures, transforming abstract ideas into concrete values, and building better every day.">Dijital dünyanın sonsuz olasılıkları arasında yolculuğum, bir problemin en verimli şekilde nasıl çözülebileceğine duyduğum merakla başladı. Benim için yazılım, sadece satırlardan oluşan bir kod bütünü değil; karmaşık yapıları basitleştirme, soyut fikirleri somut değerlere dönüştürme ve her gün daha iyisini inşa etme sanatıdır.</p>
-						
-						<h3 data-tr="Teknik Derinlik ve Yaklaşımım" data-en="Technical Depth and My Approach">Teknik Derinlik ve Yaklaşımım</h3>
-						<p data-tr="Teknoloji dünyasının hızla değişen doğasına ayak uydururken, öğrendiğim her yeni dili ve aracı sadece birer 'beceri' olarak değil, çözüm setimin bir parçası olarak görüyorum. Geliştirme süreçlerimde temel odağım, sadece çalışan değil; aynı zamanda sürdürülebilir, ölçeklenebilir ve temiz (clean code) yapılar kurmaktır. <span class='highlight-text'>C++, Python, C#, Flutter ve Gömülü Sistemler</span> kullanarak inşa ettiğim projelerde, sistemin mimari sağlamlığı ile kullanıcı deneyiminin zarafeti arasındaki o hassas dengeyi korumaya büyük önem veriyorum." data-en="While keeping pace with the rapidly changing nature of the technology world, I see every new language and tool I learn not just as a 'skill', but as a part of my solution set. My main focus in my development processes is to build structures that are not only working but also sustainable, scalable, and clean (clean code). In projects I build using <span class='highlight-text'>C++, Python, C#, Flutter, and Embedded Systems</span>, I attach great importance to maintaining that delicate balance between the architectural robustness of the system and the elegance of the user experience.">Teknoloji dünyasının hızla değişen doğasına ayak uydururken, öğrendiğim her yeni dili ve aracı sadece birer 'beceri' olarak değil, çözüm setimin bir parçası olarak görüyorum. Geliştirme süreçlerimde temel odağım, sadece çalışan değil; aynı zamanda sürdürülebilir, ölçeklenebilir ve temiz (clean code) yapılar kurmaktır. <span class='highlight-text'>C++, Python, C#, Flutter ve Gömülü Sistemler</span> kullanarak inşa ettiğim projelerde, sistemin mimari sağlamlığı ile kullanıcı deneyiminin zarafeti arasındaki o hassas dengeyi korumaya büyük önem veriyorum.</p>
-						
-						<h3 data-tr="Neden Üretiyorum?" data-en="Why Do I Create?">Neden Üretiyorum?</h3>
-						<p data-tr="Her projem, bir öğrenme sürecinin ve titiz bir mühendislik çalışmasının ürünüdür. Teknik yetkinliklerimi geliştirirken; veri yapılarının mantığından, kullanıcı arayüzünün estetiğine kadar her aşamada 'daha iyisi mümkün mü?' sorusunun peşinden gidiyorum. Öne çıkan çalışmalarım, bu sorgulamanın ve teknolojiye duyduğum profesyonel tutkunun birer yansımasıdır. Bugün, sahip olduğum teknik donanımı yaratıcı bakış açımla birleştirerek; sadece bugünün ihtiyaçlarını karşılayan değil, geleceğin dijital dünyasına da uyum sağlayabilen projeler üretmeye devam ediyorum." data-en="Each of my projects is a product of a learning process and meticulous engineering work. While developing my technical skills, I pursue the question 'is a better one possible?' at every stage, from the logic of data structures to the aesthetics of the user interface. My prominent works are reflections of this questioning and the professional passion I have for technology. Today, by combining my technical equipment with my creative perspective; I continue to produce projects that not only meet today's needs but can also adapt to the digital world of the future.">Her projem, bir öğrenme sürecinin ve titiz bir mühendislik çalışmasının ürünüdür. Teknik yetkinliklerimi geliştirirken; veri yapılarının mantığından, kullanıcı arayüzünün estetiğine kadar her aşamada 'daha iyisi mümkün mü?' sorusunun peşinden gidiyorum. Öne çıkan çalışmalarım, bu sorgulamanın ve teknolojiye duyduğum profesyonel tutkunun birer yansımasıdır. Bugün, sahip olduğum teknik donanımı yaratıcı bakış açımla birleştirerek; sadece bugünün ihtiyaçlarını karşılayan değil, geleceğin dijital dünyasına da uyum sağlayabilen projeler üretmeye devam ediyorum.</p>
+					<div class="mission-statement">
+						<h3 data-tr="Ne Üzerinde Çalışıyorum?" data-en="What I Work On">Ne Üzerinde Çalışıyorum?</h3>
+						<p data-tr="Arı Drones&#39;ta insansız hava araçları için gömülü yazılım geliştiriyorum. ArduPilot ve yardımcı yazılımları üzerine İHA&#39;ların yerel gereksinimlerine yönelik veri analiz modülleri yazıyor, donanım-yazılım entegrasyonunu yönetiyorum. LiDAR ile görüntü işlemeyi birleştiren renkli 3D haritalama platformunu; el tipi tarama cihazının donanımı ve gömülü yazılımından gerçek zamanlı görselleştirme yapan alıcı arayüzüne kadar uçtan uca geliştirdim." data-en="At Arı Drones I build embedded software for unmanned aerial vehicles. I write data-analysis modules on top of ArduPilot and its tooling for the specific needs of our UAVs and lead hardware-software integration. I developed a colour 3D mapping platform that combines LiDAR and image processing end to end — from the hardware and firmware of a handheld scanner to a receiver application that visualises the data in real time.">Arı Drones&#39;ta insansız hava araçları için gömülü yazılım geliştiriyorum. ArduPilot ve yardımcı yazılımları üzerine İHA&#39;ların yerel gereksinimlerine yönelik veri analiz modülleri yazıyor, donanım-yazılım entegrasyonunu yönetiyorum. LiDAR ile görüntü işlemeyi birleştiren renkli 3D haritalama platformunu; el tipi tarama cihazının donanımı ve gömülü yazılımından gerçek zamanlı görselleştirme yapan alıcı arayüzüne kadar uçtan uca geliştirdim.</p>
+						<h3 data-tr="Teknik Yaklaşımım" data-en="My Technical Approach">Teknik Yaklaşımım</h3>
+						<p data-tr="Donanıma yakın, ölçülebilir ve güvenilir sistemler kurmayı seviyorum. TÜBİTAK 2209-A destekli projemde ve 10th International IFS konferansında sunduğum çalışmada, düşük maliyetli GPS modüllerinin gürültülü verisini Kalman filtresiyle yaklaşık %80 oranında bastırdık. Bitirme projemizde LoRa haberleşmeli sensör düğümleri, Kalman filtresi ve karar ağacı modelini birleştiren akıllı sera sistemini geliştirip ETSC&#39;26&#39;da sunduk." data-en="I like building systems that are close to the hardware, measurable and reliable. In my TÜBİTAK 2209-A funded project and in the work presented at the 10th International IFS conference, we suppressed the noise of low-cost GPS modules by about 80% with a Kalman filter. For our graduation project we built a smart greenhouse system that combines LoRa sensor nodes, a Kalman filter and a decision-tree model, and presented it at ETSC&#39;26.">Donanıma yakın, ölçülebilir ve güvenilir sistemler kurmayı seviyorum. TÜBİTAK 2209-A destekli projemde ve 10th International IFS konferansında sunduğum çalışmada, düşük maliyetli GPS modüllerinin gürültülü verisini Kalman filtresiyle yaklaşık %80 oranında bastırdık. Bitirme projemizde LoRa haberleşmeli sensör düğümleri, Kalman filtresi ve karar ağacı modelini birleştiren akıllı sera sistemini geliştirip ETSC&#39;26&#39;da sunduk.</p>
+						<h3 data-tr="Takım Çalışması ve Liderlik" data-en="Teamwork &amp; Leadership">Takım Çalışması ve Liderlik</h3>
+						<p data-tr="Mühendisliği bir takım işi olarak görüyorum. TeamNameless&#39;ta uçuş yazılımı alt ekibini yönettiğim dönemde takımımız TEKNOFEST 2023 Model Uydu Yarışması&#39;nda 600&#39;den fazla takım arasında Türkiye 7.&#39;si oldu. Gedik Robotics Team&#39;de 2025&#39;te kaptan, 2026&#39;da mentor olarak İKA ve İSA ekiplerini iki yıl üst üste çeyrek finale taşıdık. Bilişim Teknolojileri Kulübü başkanlığı ve YÖKAK öğrenci temsilciliği de iletişim ve organizasyon becerilerimi geliştirdi." data-en="I see engineering as a team effort. While I led the flight software sub-team at TeamNameless, our team ranked 7th in Turkey among 600+ teams at the TEKNOFEST 2023 Model Satellite Competition. At Gedik Robotics Team — as captain in 2025 and mentor in 2026 — our UGV and underwater teams reached the quarter-finals two years in a row. Leading the Information Technologies Club and serving as a YÖKAK student representative sharpened my communication and organisation skills.">Mühendisliği bir takım işi olarak görüyorum. TeamNameless&#39;ta uçuş yazılımı alt ekibini yönettiğim dönemde takımımız TEKNOFEST 2023 Model Uydu Yarışması&#39;nda 600&#39;den fazla takım arasında Türkiye 7.&#39;si oldu. Gedik Robotics Team&#39;de 2025&#39;te kaptan, 2026&#39;da mentor olarak İKA ve İSA ekiplerini iki yıl üst üste çeyrek finale taşıdık. Bilişim Teknolojileri Kulübü başkanlığı ve YÖKAK öğrenci temsilciliği de iletişim ve organizasyon becerilerimi geliştirdi.</p>
 					</div>
 				</section>
 
-				<!-- Section -->
+				<!-- Publications -->
 				<section id="projects">
 					<header class="major">
-						<h2 data-tr="Akademik Yayınlar ve Endüstriyel Projeler" data-en="Academic Publications & Industrial Projects">Akademik Yayınlar ve Endüstriyel Projeler</h2>
+						<h2 data-tr="Akademik Yayınlar ve Araştırma Projeleri" data-en="Academic Publications &amp; Research Projects">Akademik Yayınlar ve Araştırma Projeleri</h2>
 					</header>
-					<div class="posts" id="recent-projects"></div>
+					<div class="posts" id="recent-projects" data-render="homeCards"><!-- render:homeCards --><article class="project-card"><span class="project-tag" data-tr="ETSC&amp;#39;26 — 1st International Energy Transition and Sustainability Conference" data-en="ETSC&amp;#39;26 — 1st International Energy Transition and Sustainability Conference">ETSC&#39;26 — 1st International Energy Transition and Sustainability Conference</span><h3 data-tr="Machine Learning-Based Smart Agriculture System" data-en="Machine Learning-Based Smart Agriculture System">Machine Learning-Based Smart Agriculture System</h3><p data-tr="Bitirme projemiz olan Akıllı Sera Sistemi üzerine sözlü sunum: LoRa haberleşmeli Arduino sensör düğümlerinden gelen veriler Kalman filtresiyle temizlenip karar ağacı modeliyle sulama, havalandırma ve aydınlatma kararlarına dönüştürülüyor." data-en="Oral presentation on our graduation project, the Smart Greenhouse System: data from LoRa-connected Arduino sensor nodes is cleaned with a Kalman filter and turned into irrigation, ventilation and lighting decisions by a decision-tree model.">Bitirme projemiz olan Akıllı Sera Sistemi üzerine sözlü sunum: LoRa haberleşmeli Arduino sensör düğümlerinden gelen veriler Kalman filtresiyle temizlenip karar ağacı modeliyle sulama, havalandırma ve aydınlatma kararlarına dönüştürülüyor.</p><ul class="actions"><li><a class="button" href="projeler.html#akilli-sera" data-tr="Detayları Gör" data-en="View Details">Detayları Gör</a></li></ul></article><article class="project-card"><span class="project-tag" data-tr="10th International IFS and Contemporary Mathematics and Engineering Conference" data-en="10th International IFS and Contemporary Mathematics and Engineering Conference">10th International IFS and Contemporary Mathematics and Engineering Conference</span><h3 data-tr="GPS Data Synchronisation Using Kalman Filter" data-en="GPS Data Synchronisation Using Kalman Filter">GPS Data Synchronisation Using Kalman Filter</h3><p data-tr="Düşük maliyetli GPS modüllerinin gürültülü konum verisini Kalman filtresiyle stabilize eden çalışma; sensör gürültüsü yaklaşık %80 oranında bastırıldı." data-en="A study that stabilises noisy position data from low-cost GPS modules with a Kalman filter; sensor noise was suppressed by about 80%.">Düşük maliyetli GPS modüllerinin gürültülü konum verisini Kalman filtresiyle stabilize eden çalışma; sensör gürültüsü yaklaşık %80 oranında bastırıldı.</p><ul class="actions"><li><a class="button" href="projeler.html#gps-kalman" data-tr="Detayları Gör" data-en="View Details">Detayları Gör</a></li></ul></article><article class="project-card"><span class="project-tag" data-tr="TÜBİTAK 2209-A — Proje Yürütücüsü" data-en="TÜBİTAK 2209-A — Principal Investigator">TÜBİTAK 2209-A — Proje Yürütücüsü</span><h3 data-tr="Yüksek Basınç ve İrtifada GPS Veri Stabilizasyonu" data-en="GPS Data Stabilization at High Pressure and Altitude">Yüksek Basınç ve İrtifada GPS Veri Stabilizasyonu</h3><p data-tr="İHA, model uydu ve roket uygulamaları için GPS verisini rüzgâr, nem ve basınç verileriyle birleştiren özel bir Kalman filtresi geliştirilen, TÜBİTAK desteğiyle yürütülüp başarıyla teslim edilen proje." data-en="A TÜBİTAK-funded, successfully delivered project that developed a custom Kalman filter fusing GPS data with wind, humidity and pressure readings for UAV, model satellite and rocket applications.">İHA, model uydu ve roket uygulamaları için GPS verisini rüzgâr, nem ve basınç verileriyle birleştiren özel bir Kalman filtresi geliştirilen, TÜBİTAK desteğiyle yürütülüp başarıyla teslim edilen proje.</p><ul class="actions"><li><a class="button" href="projeler.html#gps-tubitak" data-tr="Detayları Gör" data-en="View Details">Detayları Gör</a></li></ul></article><!-- /render:homeCards --></div>
 				</section>
 
 			</div>
@@ -312,7 +327,7 @@
 					<header class="major">
 						<h2 data-tr="Kısa Profil" data-en="Short Profile">Kısa Profil</h2>
 					</header>
-					<ul class="note-list" id="summary-points"></ul>
+					<ul class="note-list" id="summary-points" data-render="summary"><!-- render:summary --><li data-tr="Mayıs 2026&amp;#39;dan beri Arı Drones&amp;#39;ta Gömülü Yazılım Mühendisi." data-en="Embedded Software Engineer at Arı Drones since May 2026.">Mayıs 2026&#39;dan beri Arı Drones&#39;ta Gömülü Yazılım Mühendisi.</li><li data-tr="ArduPilot, LiDAR tabanlı 3D haritalama ve sensör füzyonu üzerine çalışmalar." data-en="Work on ArduPilot, LiDAR-based 3D mapping and sensor fusion.">ArduPilot, LiDAR tabanlı 3D haritalama ve sensör füzyonu üzerine çalışmalar.</li><li data-tr="TEKNOFEST 2023 Model Uydu Türkiye 7.&amp;#39;liği, TÜBİTAK 2209-A ve iki uluslararası bildiri." data-en="TEKNOFEST 2023 Model Satellite 7th place, TÜBİTAK 2209-A and two international papers.">TEKNOFEST 2023 Model Uydu Türkiye 7.&#39;liği, TÜBİTAK 2209-A ve iki uluslararası bildiri.</li><!-- /render:summary --></ul>
 				</section>
 
 				<!-- Menu -->
@@ -331,28 +346,20 @@
 					</ul>
 				</nav>
 
-				<!-- Section -->
+				<!-- Skills -->
 				<section id="focus">
 					<header class="major">
 						<h2 data-tr="Beceriler" data-en="Skills">Beceriler</h2>
 					</header>
-					<div class="focus-grid" id="focus-grid"></div>
+					<div class="focus-grid" id="focus-grid" data-render="focus"><!-- render:focus --><article class="focus-card"><p data-tr="Programlama: C++, C, Python, C# (.NET)" data-en="Programming: C++, C, Python, C# (.NET)">Programlama: C++, C, Python, C# (.NET)</p></article><article class="focus-card"><p data-tr="Otonom Sistemler: ArduPilot, MAVLink, LiDAR ile 3D haritalama" data-en="Autonomy: ArduPilot, MAVLink, LiDAR 3D mapping">Otonom Sistemler: ArduPilot, MAVLink, LiDAR ile 3D haritalama</p></article><article class="focus-card"><p data-tr="Gömülü AI: NVIDIA Jetson Nano / Orin Nano, Edge AI" data-en="Embedded AI: NVIDIA Jetson Nano / Orin Nano, Edge AI">Gömülü AI: NVIDIA Jetson Nano / Orin Nano, Edge AI</p></article><article class="focus-card"><p data-tr="Gömülü Platformlar: STM32, ESP32, Raspberry Pi, Arduino, Gömülü Linux" data-en="Embedded Platforms: STM32, ESP32, Raspberry Pi, Arduino, Embedded Linux">Gömülü Platformlar: STM32, ESP32, Raspberry Pi, Arduino, Gömülü Linux</p></article><article class="focus-card"><p data-tr="Haberleşme: I2C, SPI, UART, LoRa, telemetri" data-en="Communication: I2C, SPI, UART, LoRa, telemetry">Haberleşme: I2C, SPI, UART, LoRa, telemetri</p></article><article class="focus-card"><p data-tr="Sinyal İşleme: Sensör füzyonu, Kalman filtresi, PID" data-en="Signal Processing: Sensor fusion, Kalman filter, PID">Sinyal İşleme: Sensör füzyonu, Kalman filtresi, PID</p></article><article class="focus-card"><p data-tr="Altyapı: Git / GitLab, Docker, Ubuntu Server, Cloudflare" data-en="Infrastructure: Git / GitLab, Docker, Ubuntu Server, Cloudflare">Altyapı: Git / GitLab, Docker, Ubuntu Server, Cloudflare</p></article><article class="focus-card"><p data-tr="Diller: Türkçe (ana dil), İngilizce (B2)" data-en="Languages: Turkish (native), English (B2)">Diller: Türkçe (ana dil), İngilizce (B2)</p></article><!-- /render:focus --></div>
 				</section>
 
-				<!-- Section -->
+				<!-- Contact -->
 				<section id="contact">
 					<header class="major">
 						<h2 data-tr="İletişim Bilgileri" data-en="Contact">İletişim Bilgileri</h2>
 					</header>
-					<p id="contact-text">Yeni proje fikirleri, iş birlikleri veya teknik görüşmeler için GitHub ve LinkedIn üzerinden ulaşılabilir.</p>
-					<ul class="contact">
-						<li class="icon brands fa-github"><a
-								href="https://github.com/YusufIslamBudak">github.com/YusufIslamBudak</a></li>
-						<li class="icon brands fa-linkedin-in"><a
-								href="https://www.linkedin.com/in/yusuf-islam-budak/">linkedin.com/in/yusuf-islam-budak</a>
-						</li>
-						<li class="icon solid fa-briefcase" data-tr="Portfolyo ve kişisel site alanı" data-en="Portfolio and personal website">Portfolyo ve kişisel site alanı</li>
-					</ul>
+					<div data-render="contact"><!-- render:contact --><p data-tr="İş fırsatları, iş birlikleri veya teknik görüşmeler için e-posta ya da LinkedIn üzerinden ulaşabilirsiniz." data-en="For job opportunities, collaborations or technical discussions, reach me by e-mail or LinkedIn.">İş fırsatları, iş birlikleri veya teknik görüşmeler için e-posta ya da LinkedIn üzerinden ulaşabilirsiniz.</p><ul class="contact"><li class="icon solid fa-envelope"><a href="mailto:yusufxbudak@gmail.com">yusufxbudak@gmail.com</a></li><li class="icon brands fa-github"><a href="https://github.com/YusufIslamBudak" target="_blank" rel="noopener noreferrer">github.com/YusufIslamBudak</a></li><li class="icon brands fa-linkedin-in"><a href="https://www.linkedin.com/in/yusuf-islam-budak/" target="_blank" rel="noopener noreferrer">linkedin.com/in/yusuf-islam-budak</a></li></ul><!-- /render:contact --></div>
 				</section>
 
 				<!-- Footer -->
@@ -373,165 +380,10 @@
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
 	<script src="portfolio-data.js"></script>
-	<script>
-		(function () {
-			const profile = window.portfolioProfile;
-			if (!profile) return;
-
-			document.title = profile.name + ' | Portfolio';
-			const desc = document.querySelector('meta[name="description"]');
-			if (desc) desc.setAttribute('content', profile.intro);
-
-			// Hero text — set data-tr/data-en so lang toggle works
-			const heroHeadline = document.getElementById('hero-headline');
-			if (heroHeadline) {
-				heroHeadline.setAttribute('data-tr', profile.headline);
-				heroHeadline.setAttribute('data-en', profile.headlineEn || profile.headline);
-				heroHeadline.textContent = profile.headline;
-			}
-
-			const heroIntro = document.getElementById('hero-intro');
-			if (heroIntro) {
-				heroIntro.setAttribute('data-tr', profile.intro);
-				heroIntro.setAttribute('data-en', profile.introEn || profile.intro);
-				heroIntro.textContent = profile.intro;
-			}
-
-			const heroBio = document.getElementById('hero-bio');
-			if (heroBio) {
-				heroBio.setAttribute('data-tr', profile.bio);
-				heroBio.setAttribute('data-en', profile.bioEn || profile.bio);
-				heroBio.textContent = profile.bio;
-			}
-
-			const avatar = document.getElementById('profile-avatar');
-			if (avatar) {
-				avatar.src = profile.avatar;
-				avatar.alt = profile.name + ' profil fotoğrafı';
-			}
-
-			const heroTags = document.getElementById('hero-tags');
-			if (heroTags) {
-				heroTags.innerHTML = profile.skills.map(function (skill) {
-					return '<li><span class="skill-tag">' + skill + '</span></li>';
-				}).join('');
-			}
-
-			const recentProjects = document.getElementById('recent-projects');
-			if (recentProjects && profile.articles) {
-				recentProjects.innerHTML = profile.articles.map(function (item, index) {
-					return `
-					<article class="project-card reveal" style="transition-delay: ${(index % 4) * 0.1}s">
-						<span class="project-tag" data-tr="${item.publisher}" data-en="${item.publisherEn || item.publisher}">${item.publisher}</span>
-						<h3 data-tr="${item.title}" data-en="${item.titleEn || item.title}">${item.title}</h3>
-						<p data-tr="${item.description}" data-en="${item.descriptionEn || item.description}">${item.description}</p>
-						<ul class="actions">
-							<li><a class="button" href="${item.url}" data-tr="Projeyi Gör" data-en="View Project">Projeyi Gör</a></li>
-						</ul>
-					</article>`;
-				}).join('');
-			}
-
-			const summaryPoints = document.getElementById('summary-points');
-			if (summaryPoints && profile.summaryPoints) {
-				summaryPoints.innerHTML = profile.summaryPoints.map(function (p) {
-					return `<li data-tr="${p.tr || p}" data-en="${p.en || p}">${p.tr || p}</li>`;
-				}).join('');
-			}
-
-			const focusGrid = document.getElementById('focus-grid');
-			if (focusGrid && profile.currentFocus) {
-				focusGrid.innerHTML = profile.currentFocus.map(function (item) {
-					const tr = item.tr || item;
-					const en = item.en || item;
-					return `<article class="focus-card"><p data-tr="${tr}" data-en="${en}">${tr}</p></article>`;
-				}).join('');
-			}
-
-			const contactText = document.getElementById('contact-text');
-			if (contactText) {
-				contactText.setAttribute('data-tr', profile.contactText);
-				contactText.setAttribute('data-en', profile.contactTextEn || profile.contactText);
-				contactText.innerHTML = profile.contactText;
-			}
-
-			// Typewriter effect — clears INSIDE the timeout so applyLanguage runs first
-			const headlineEl = document.getElementById('hero-headline');
-			if (headlineEl && profile.headline) {
-				const lang = localStorage.getItem('lang') || 'tr';
-				const text = lang === 'en' ? (profile.headlineEn || profile.headline) : profile.headline;
-				setTimeout(function() {
-					headlineEl.textContent = ''; // clear AFTER applyLanguage has run
-					let i = 0;
-					function typeChar() {
-						if (i < text.length) {
-							headlineEl.textContent += text.charAt(i);
-							i++;
-							setTimeout(typeChar, 40);
-						}
-					}
-					typeChar();
-				}, 300);
-			}
-
-			// Trigger language update after all dynamic content is injected
-			if (window.applyLanguage) window.applyLanguage();
-		})();
-
-		// Theme Toggle
-		(function () {
-			const themeToggle = document.getElementById('theme-toggle');
-			const savedTheme = localStorage.getItem('theme');
-			if (savedTheme) {
-				document.documentElement.setAttribute('data-theme', savedTheme);
-				if (savedTheme === 'dark' && themeToggle) themeToggle.classList.replace('fa-moon', 'fa-sun');
-			} else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-				document.documentElement.setAttribute('data-theme', 'dark');
-				if (themeToggle) themeToggle.classList.replace('fa-moon', 'fa-sun');
-			}
-			if (themeToggle) {
-				themeToggle.addEventListener('click', function () {
-					let theme = 'light';
-					if (document.documentElement.hasAttribute('data-theme')) {
-						document.documentElement.removeAttribute('data-theme');
-						themeToggle.classList.replace('fa-sun', 'fa-moon');
-					} else {
-						document.documentElement.setAttribute('data-theme', 'dark');
-						themeToggle.classList.replace('fa-moon', 'fa-sun');
-						theme = 'dark';
-					}
-					localStorage.setItem('theme', theme);
-				});
-			}
-		})();
-
-		// Scroll Reveal
-		(function () {
-			const obs = new IntersectionObserver(function (entries, o) {
-				entries.forEach(function (entry) {
-					if (entry.isIntersecting) {
-						entry.target.classList.add('active');
-						o.unobserve(entry.target);
-					}
-				});
-			}, { root: null, rootMargin: '0px', threshold: 0.1 });
-
-			document.addEventListener('DOMContentLoaded', function () {
-				document.querySelectorAll('section, .project-card, .feature-grid article, .focus-card').forEach(function (el, idx) {
-					el.classList.add('reveal');
-					if (el.classList.contains('project-card')) {
-						el.style.transitionDelay = (idx % 4) * 0.1 + 's';
-					}
-					obs.observe(el);
-				});
-				const banner = document.getElementById('banner');
-				if (banner) banner.classList.add('active');
-			});
-		})();
-	</script>
+	<script src="assets/js/render.js"></script>
 	<script src="assets/js/global-lang.js"></script>
+	<script src="assets/js/site.js"></script>
 	<script src="assets/js/dynamic-bg.js"></script>
-
 </body>
 
 </html>
